@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Como construir sua plataforma com IA | Vitor Prudel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0a0c10;
+      color: #f0f0f0;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.3;
+      background-image: linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 24px 20px; position: relative; z-index: 1; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 60px 0 40px; }
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #e8590c20, #e8590c10);
+      border: 1px solid #e8590c30;
+      color: #e8590c;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span { color: #e8590c; }
+    .hero p { color: #888; font-size: 16px; max-width: 500px; margin: 0 auto; }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 32px;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num { font-size: 28px; font-weight: 800; color: #e8590c; }
+    .hero-stat .label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+    /* Author */
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #12141a;
+      border: 1px solid #1a1d25;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 32px 0;
+    }
+    .author img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid #e8590c40;
+    }
+    .author-info h3 { font-size: 15px; font-weight: 700; }
+    .author-info p { font-size: 13px; color: #888; margin-top: 2px; }
+
+    /* Steps */
+    .step {
+      background: #12141a;
+      border: 1px solid #1a1d25;
+      border-radius: 16px;
+      padding: 28px;
+      margin: 20px 0;
+      position: relative;
+    }
+    .step::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #e8590c, #e8590c60, transparent);
+      border-radius: 16px 16px 0 0;
+    }
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #e8590c, #d4500a);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 16px;
+    }
+    .step h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .step p { color: #aaa; font-size: 14px; margin-bottom: 12px; }
+    .step .tip {
+      background: #e8590c10;
+      border-left: 3px solid #e8590c;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: #ccc;
+      margin-top: 16px;
+    }
+    .step .tip strong { color: #e8590c; }
+    .step a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e8590c;
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+      transition: opacity 0.2s;
+    }
+    .step a:hover { opacity: 0.85; }
+    .step .substep {
+      background: #0a0c10;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 8px 0;
+      font-size: 14px;
+      color: #ccc;
+      border: 1px solid #1a1d2580;
+    }
+    .step .substep strong { color: #f0f0f0; }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 48px 0;
+      margin-top: 20px;
+    }
+    .cta h2 { font-size: 24px; font-weight: 800; margin-bottom: 12px; }
+    .cta p { color: #888; font-size: 14px; margin-bottom: 24px; }
+    .cta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #e8590c, #d4500a);
+      color: white;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px #e8590c30;
+    }
+    .cta a:hover { transform: translateY(-2px); box-shadow: 0 8px 32px #e8590c40; }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #1a1d25, transparent);
+      margin: 32px 0;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 32px 0;
+      font-size: 12px;
+      color: #444;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 26px; }
+      .hero-stats { gap: 20px; }
+      .hero-stat .num { font-size: 22px; }
+      .step { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-badge">Guia gratuito</div>
+      <h1>Como construí minha <span>plataforma com IA</span> sem gastar R$50 mil</h1>
+      <p>Passo a passo de como fiz sozinho, sem saber programar, usando ferramentas gratuitas.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">R$0</div>
+          <div class="label">Custo inicial</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">1 dia</div>
+          <div class="label">Pra construir</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">0 código</div>
+          <div class="label">Necessário</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author -->
+    <div class="author">
+      <img src="https://unavatar.io/instagram/vitorprudel" alt="Vitor Prudel">
+      <div class="author-info">
+        <h3>Vitor Prudel</h3>
+        <p>Empresário. Uso IA pra gerenciar meu negócio no dia a dia.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Step 1 -->
+    <div class="step">
+      <div class="step-number">1</div>
+      <h2>Cria sua conta no Lovable</h2>
+      <p>O Lovable é um site onde você fala o que quer e ele constrói pra você. Tipo assim: você escreve "quero um painel pra ver minhas vendas" e ele monta o sistema inteiro. Sem precisar programar nada.</p>
+      <div class="substep"><strong>1.1</strong> Entra no site do Lovable e clica pra começar</div>
+      <div class="substep"><strong>1.2</strong> Faz login com sua conta do Google</div>
+      <div class="substep"><strong>1.3</strong> Pronto, já tá dentro. O plano gratuito já permite criar projetos.</div>
+      <a href="https://lovable.dev" target="_blank">Acessar o Lovable →</a>
+      <div class="tip"><strong>Dica:</strong> Pode escrever em português normal, do jeito que você fala. Não precisa saber inglês.</div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step">
+      <div class="step-number">2</div>
+      <h2>Descreve o que você quer</h2>
+      <p>Aqui é onde a mágica acontece. Você escreve o que precisa e o Lovable constrói sozinho.</p>
+      <div class="substep"><strong>2.1</strong> Clica pra criar um projeto novo</div>
+      <div class="substep"><strong>2.2</strong> No campo de texto, escreve o que você precisa. Tipo assim:<br><br><em>"Quero um painel pra ver minhas vendas do dia, meus produtos mais vendidos, e um chat onde eu possa perguntar coisas sobre meu estoque. Design escuro e moderno."</em></div>
+      <div class="substep"><strong>2.3</strong> Clica em "Build" e espera. Em uns 2-3 minutos ele monta o sistema inteiro.</div>
+      <div class="tip"><strong>Dica:</strong> Quanto mais detalhe você colocar, melhor fica. Fala as cores que quer, o que cada botão faz, o que quer ver na tela.</div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step">
+      <div class="step-number">3</div>
+      <h2>Ajusta conversando</h2>
+      <p>Não gostou de algo? Fala pra ele. O Lovable funciona tipo um chat: você pede e ele muda.</p>
+      <div class="substep"><strong>3.1</strong> "Muda a cor do botão pra laranja"</div>
+      <div class="substep"><strong>3.2</strong> "Coloca um gráfico de vendas na tela principal"</div>
+      <div class="substep"><strong>3.3</strong> "Quando eu clicar no produto, quero ver quanto tem no estoque"</div>
+      <p>Cada coisa que você pede, ele ajusta na hora. É como ter um programador 24 horas do seu lado.</p>
+      <div class="tip"><strong>Dica:</strong> Pede uma coisa de cada vez. Não manda 10 coisas juntas. Uma por uma fica mais certeiro.</div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step">
+      <div class="step-number">4</div>
+      <h2>Coloca inteligência artificial</h2>
+      <p>Pra sua plataforma conseguir responder perguntas e analisar dados, você precisa conectar uma IA. Eu uso o Claude, que é da Anthropic.</p>
+      <div class="substep"><strong>4.1</strong> Entra no site da Anthropic e cria uma conta</div>
+      <div class="substep"><strong>4.2</strong> Vai na parte de chaves e cria uma chave de acesso</div>
+      <div class="substep"><strong>4.3</strong> Volta no Lovable e pede: "Adiciona um chat com inteligência artificial. Quando eu perguntar algo, a IA responde usando os dados da plataforma."</div>
+      <a href="https://console.anthropic.com" target="_blank">Criar conta na Anthropic →</a>
+      <div class="tip"><strong>Dica:</strong> Usar a IA custa centavos. Tipo R$0,10 por pergunta. Não é caro.</div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step">
+      <div class="step-number">5</div>
+      <h2>Conecta com os dados do seu negócio</h2>
+      <p>Se você já usa algum programa pra controlar seu negócio (tipo sistema de caixa, controle de estoque), dá pra conectar com sua plataforma. Assim a IA puxa os dados de verdade. Se não usa nada, sem problema, dá pra começar com planilha.</p>
+      <div class="substep"><strong>Se você já usa algum sistema:</strong> Pede pro Lovable: "Conecta no meu sistema de gestão pra puxar vendas, estoque e produtos." A maioria dos sistemas permite essa conexão.</div>
+      <div class="substep"><strong>Se você não usa nenhum:</strong> Pede: "Quero poder subir uma planilha do Excel. Quando eu subir, a IA analisa os dados e me mostra um resumo."</div>
+      <div class="tip"><strong>Dica:</strong> Não sabe se seu sistema permite conectar? Pergunta pro suporte: "vocês têm alguma forma de conectar com outros sistemas?" Se a resposta for sim, dá pra fazer.</div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="step">
+      <div class="step-number">6</div>
+      <h2>Publica e usa no celular</h2>
+      <p>Com tudo pronto, é só publicar. O Lovable gera um link que funciona em qualquer celular, tablet ou computador.</p>
+      <div class="substep"><strong>6.1</strong> Clica em "Publicar" lá no canto de cima da tela</div>
+      <div class="substep"><strong>6.2</strong> Ele gera um link tipo: seunegocio.lovable.app</div>
+      <div class="substep"><strong>6.3</strong> Abre no celular e salva na tela inicial. Vira tipo um aplicativo.</div>
+      <div class="tip"><strong>Dica:</strong> Se quiser, dá pra colocar um endereço personalizado pro seu sistema. O Lovable permite isso.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Result -->
+    <div class="step" style="border-color: #e8590c30;">
+      <h2>O resultado</h2>
+      <p>Com esses 6 passos, você tem uma plataforma de gestão com inteligência artificial, funcionando no celular, sem ter escrito uma linha de código.</p>
+      <p>Eu fiz a VIGOH assim. Ela me mostra estoque crítico, calcula preço de venda, analisa vendas, e eu converso com ela por voz. Tudo que eu mostro nos vídeos foi construído dessa forma.</p>
+      <p style="color: #e8590c; font-weight: 600; margin-top: 16px;">Custo total: R$0 pra começar. Depois, menos de R$100/mês pra manter tudo rodando.</p>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">
+      <h2>Quer ver isso funcionando ao vivo?</h2>
+      <p>Me segue no Instagram que eu mostro a VIGOH em ação todo dia.</p>
+      <a href="https://instagram.com/vitorprudel" target="_blank">
+        Seguir @vitorprudel
+      </a>
+    </div>
+
+    <div class="footer">
+      Feito por Vitor Prudel · @vitorprudel
+    </div>
+
+  </div>
+</body>
+</html>
