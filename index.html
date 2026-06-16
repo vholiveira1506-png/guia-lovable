@@ -59,6 +59,18 @@
     .hero-stat .num { font-size: 28px; font-weight: 800; color: #e8590c; }
     .hero-stat .label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
 
+    .time-estimate {
+      text-align: center;
+      margin: 0 0 12px;
+      padding: 16px 24px;
+      background: #12141a;
+      border: 1px solid #1a1d25;
+      border-radius: 12px;
+      font-size: 14px;
+      color: #aaa;
+    }
+    .time-estimate strong { color: #e8590c; }
+
     .step {
       background: #12141a;
       border: 1px solid #1a1d25;
@@ -136,6 +148,123 @@
     }
     .step .warn strong { color: #f59e0b; }
 
+    /* Mockups */
+    .mockup {
+      background: #1a1d25;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 16px 0;
+      border: 1px solid #252830;
+      position: relative;
+      overflow: hidden;
+    }
+    .mockup::before {
+      content: 'Vai parecer assim:';
+      display: block;
+      font-size: 11px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .mockup-browser {
+      background: #0d0f14;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .mockup-browser-bar {
+      background: #161820;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mockup-dots {
+      display: flex;
+      gap: 4px;
+    }
+    .mockup-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #333;
+    }
+    .mockup-url {
+      background: #0d0f14;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: #555;
+      flex: 1;
+    }
+    .mockup-content {
+      padding: 20px;
+      min-height: 120px;
+    }
+    .mockup-input {
+      background: #1a1d25;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #888;
+      font-size: 13px;
+      width: 100%;
+      font-style: italic;
+    }
+    .mockup-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #e8590c, #d4500a);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    .mockup-label {
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 8px;
+    }
+    .mockup-chat {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mockup-msg {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      max-width: 85%;
+    }
+    .mockup-msg.user {
+      background: #e8590c;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .mockup-msg.ai {
+      background: #1a1d25;
+      color: #ccc;
+      border: 1px solid #252830;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .mockup-dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mockup-card {
+      background: #1a1d25;
+      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid #252830;
+    }
+    .mockup-card .card-label { font-size: 10px; color: #555; margin-bottom: 4px; }
+    .mockup-card .card-value { font-size: 18px; font-weight: 700; color: #e8590c; }
+    .mockup-card .card-sub { font-size: 10px; color: #444; margin-top: 2px; }
+
     .cta {
       text-align: center;
       padding: 48px 0;
@@ -177,6 +306,7 @@
       .hero-stats { gap: 20px; }
       .hero-stat .num { font-size: 22px; }
       .step { padding: 20px; }
+      .mockup-dashboard { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -204,100 +334,183 @@
       </div>
     </div>
 
+    <div class="time-estimate">Separa uns <strong>30 minutos</strong> sem interrupção. É o tempo que leva pra fazer tudo que tá aqui.</div>
+
     <div class="divider"></div>
 
     <!-- Step 1 -->
     <div class="step">
       <div class="step-number">1</div>
       <h2>Cria sua conta no Lovable</h2>
-      <p>O Lovable é um site onde você escreve o que quer e ele constrói pra você. Por exemplo: você digita "quero um painel pra ver minhas vendas" e ele monta o sistema inteiro, com telas, botões, tudo. Sem precisar saber programar.</p>
+      <p>O Lovable é um site onde você escreve o que quer e ele constrói pra você. Por exemplo: você digita "quero um painel pra ver minhas vendas" e ele monta o sistema inteiro, com telas, botões, tudo funcionando. Sem precisar saber programar.</p>
 
-      <div class="substep"><strong>1.1</strong> Abre o navegador do celular ou computador e entra em <strong>lovable.dev</strong></div>
-      <div class="substep"><strong>1.2</strong> Vai aparecer um botão pra começar. Clica nele.</div>
-      <div class="substep"><strong>1.3</strong> Ele vai pedir pra fazer login. Usa sua conta do Google (aquela do Gmail). Clica em "Continuar com Google" e pronto.</div>
-      <div class="substep"><strong>1.4</strong> Você já tá dentro. Não precisa pagar nada pra começar. O plano gratuito já deixa você criar projetos.</div>
+      <div class="substep"><strong>1.1</strong> Abre o navegador do celular ou computador e digita <strong>lovable.dev</strong> na barra de endereço</div>
+      <div class="substep"><strong>1.2</strong> Vai aparecer uma tela escura com um botão pra começar. Clica nele.</div>
+      <div class="substep"><strong>1.3</strong> Ele vai pedir pra fazer login. Clica em "Continuar com Google" e usa sua conta do Gmail. Pronto, tá dentro.</div>
+
+      <div class="mockup">
+        <div class="mockup-browser">
+          <div class="mockup-browser-bar">
+            <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <div class="mockup-url">lovable.dev</div>
+          </div>
+          <div class="mockup-content" style="text-align: center;">
+            <div style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Lovable</div>
+            <div style="font-size: 12px; color: #666; margin-bottom: 16px;">Descreva o que quer construir</div>
+            <div class="mockup-input" style="text-align: left;">O que você quer criar hoje?</div>
+            <div class="mockup-btn">Começar grátis</div>
+          </div>
+        </div>
+      </div>
 
       <a class="btn" href="https://lovable.dev" target="_blank">Acessar o Lovable →</a>
 
       <div class="tip"><strong>Dica:</strong> Pode escrever tudo em português normal, do jeito que você fala. Não precisa saber inglês.</div>
 
-      <div class="warn"><strong>Sobre custos:</strong> Dá pra começar de graça. Você ganha alguns créditos grátis pra usar. Conforme você vai pedindo muitas coisas, esses créditos acabam e aí você precisa assinar um plano (começa em torno de $20 por mês, uns R$100). Mas dá pra fazer bastante coisa antes de precisar pagar.</div>
+      <div class="warn"><strong>Sobre custos:</strong> Você começa de graça. O Lovable te dá uns créditos grátis pra usar. Conforme você vai pedindo muita coisa, esses créditos acabam e aí precisa assinar um plano (começa em torno de R$100/mês). Mas dá pra fazer bastante coisa antes de precisar pagar.</div>
     </div>
 
     <!-- Step 2 -->
     <div class="step">
       <div class="step-number">2</div>
       <h2>Descreve o que você quer construir</h2>
-      <p>Aqui é onde a mágica acontece. Você escreve, em português, o que precisa e o Lovable constrói o sistema sozinho.</p>
+      <p>Agora que tá dentro, é hora de falar pro Lovable o que você precisa. Pensa no que te ajudaria no dia a dia do seu negócio e escreve. Ele entende português normal.</p>
 
-      <div class="substep"><strong>2.1</strong> Na tela inicial, clica em "Criar novo projeto" (ou "New Project")</div>
-      <div class="substep"><strong>2.2</strong> Vai aparecer um campo de texto grande. Ali você escreve o que quer. Pensa no que você precisa no dia a dia e descreve. Por exemplo:<br><br><em>"Quero um painel pra gerenciar meu negócio. Preciso ver minhas vendas do dia, quais são meus produtos mais vendidos, quanto tem de estoque, e um chat onde eu possa fazer perguntas sobre os dados. Quero design escuro e moderno, com cores em laranja."</em></div>
-      <div class="substep"><strong>2.3</strong> Depois que escreveu, clica no botão pra construir. Espera uns 2-3 minutos. Ele vai montando tela por tela na sua frente. Quando terminar, você já tem um sistema funcionando.</div>
+      <div class="substep"><strong>2.1</strong> Na tela inicial vai ter um campo de texto grande. É ali que você escreve.</div>
+      <div class="substep"><strong>2.2</strong> Descreve o que você precisa. Quanto mais detalhe, melhor. Olha um exemplo:<br><br><em>"Quero um painel pra gerenciar meu negócio. Preciso ver minhas vendas do dia, quais são meus produtos mais vendidos, quanto tem de estoque, e um chat onde eu possa fazer perguntas sobre os dados. Quero design escuro e moderno, com detalhes em laranja."</em></div>
+      <div class="substep"><strong>2.3</strong> Clica no botão pra construir e espera. Leva uns 2-3 minutos. Você vai ver ele montando tela por tela na sua frente. Quando terminar, já tem um sistema funcionando.</div>
 
-      <div class="tip"><strong>Dica:</strong> Quanto mais detalhe você der, melhor fica. Fala as cores que quer, o que cada botão faz, quais informações quer ver na tela. Se ficou vago, ele inventa. Se ficou detalhado, ele faz certinho.</div>
+      <div class="mockup">
+        <div class="mockup-browser">
+          <div class="mockup-browser-bar">
+            <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <div class="mockup-url">lovable.dev/projeto/novo</div>
+          </div>
+          <div class="mockup-content">
+            <div class="mockup-label">Seu pedido:</div>
+            <div class="mockup-input" style="min-height: 60px; text-align: left;">"Quero um painel pra ver minhas vendas do dia, produtos mais vendidos, e um chat com IA..."</div>
+            <div class="mockup-btn">Construir</div>
+            <div style="font-size: 11px; color: #444; margin-top: 8px;">Ele vai montar tudo sozinho em 2-3 minutos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip"><strong>Dica:</strong> Se ficou vago, ele inventa do jeito dele. Se ficou detalhado, ele faz certinho do jeito que você quer. Fala cores, o que cada botão faz, quais números quer ver na tela.</div>
     </div>
 
     <!-- Step 3 -->
     <div class="step">
       <div class="step-number">3</div>
       <h2>Ajusta conversando com ele</h2>
-      <p>Não ficou do jeito que queria? Sem problema. O Lovable funciona tipo um chat. Você fala o que quer mudar e ele muda na hora.</p>
+      <p>Não ficou do jeito que queria? Tranquilo. O Lovable funciona tipo um chat. Você fala o que quer mudar e ele muda na hora. Não precisa refazer nada do zero.</p>
 
-      <div class="substep"><strong>Exemplo 1:</strong> "Muda a cor do botão pra laranja"</div>
-      <div class="substep"><strong>Exemplo 2:</strong> "Coloca um gráfico de vendas na tela principal"</div>
-      <div class="substep"><strong>Exemplo 3:</strong> "Quando eu clicar num produto, quero ver quanto tem no estoque"</div>
-      <div class="substep"><strong>Exemplo 4:</strong> "O texto tá muito pequeno, aumenta a fonte"</div>
-      <div class="substep"><strong>Exemplo 5:</strong> "Adiciona uma tela de login com senha"</div>
+      <div class="substep"><strong>Exemplo:</strong> "Muda a cor do botão pra laranja"</div>
+      <div class="substep"><strong>Exemplo:</strong> "Coloca um gráfico de vendas na tela principal"</div>
+      <div class="substep"><strong>Exemplo:</strong> "Quando eu clicar num produto, quero ver quanto tem no estoque"</div>
+      <div class="substep"><strong>Exemplo:</strong> "O texto tá muito pequeno, aumenta a fonte"</div>
+      <div class="substep"><strong>Exemplo:</strong> "Adiciona uma tela de login com usuário e senha"</div>
 
-      <p>Cada coisa que você pede, ele ajusta na hora. É como ter um programador 24 horas do seu lado, só que de graça.</p>
+      <p>Cada coisa que você pede, ele muda na hora. É como ter um programador 24 horas do seu lado.</p>
 
-      <div class="tip"><strong>Dica importante:</strong> Pede uma coisa de cada vez. Se você mandar 10 coisas juntas, ele pode se confundir. Uma por uma fica muito mais certeiro. Fez um pedido, esperou ele terminar, aí faz o próximo.</div>
+      <div class="mockup">
+        <div class="mockup-browser">
+          <div class="mockup-browser-bar">
+            <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <div class="mockup-url">lovable.dev/projeto/meu-painel</div>
+          </div>
+          <div class="mockup-content">
+            <div class="mockup-dashboard">
+              <div class="mockup-card">
+                <div class="card-label">Vendas hoje</div>
+                <div class="card-value">R$ 4.230</div>
+                <div class="card-sub">+12% vs ontem</div>
+              </div>
+              <div class="mockup-card">
+                <div class="card-label">Produtos vendidos</div>
+                <div class="card-value">847</div>
+                <div class="card-sub">32 produtos diferentes</div>
+              </div>
+              <div class="mockup-card">
+                <div class="card-label">Ticket médio</div>
+                <div class="card-value">R$ 58</div>
+                <div class="card-sub">Meta: R$ 65</div>
+              </div>
+              <div class="mockup-card">
+                <div class="card-label">Estoque baixo</div>
+                <div class="card-value" style="color: #ef4444;">3</div>
+                <div class="card-sub">Produtos pra repor</div>
+              </div>
+            </div>
+            <div style="font-size: 11px; color: #444; margin-top: 12px; text-align: center;">Exemplo de como seu painel pode ficar</div>
+          </div>
+        </div>
+      </div>
 
-      <div class="warn"><strong>Lembra:</strong> Cada pedido que você faz consome um pouco dos seus créditos. Então tenta ser claro no que quer pra não gastar crédito à toa refazendo a mesma coisa.</div>
+      <div class="tip"><strong>Dica importante:</strong> Pede uma coisa de cada vez. Fez um pedido, esperou ele terminar, aí faz o próximo. Se mandar muita coisa junta, ele pode se confundir.</div>
+
+      <div class="warn"><strong>Lembra:</strong> Cada pedido consome um pouco dos seus créditos. Tenta ser claro no que quer pra não gastar crédito refazendo a mesma coisa.</div>
     </div>
 
     <!-- Step 4 -->
     <div class="step">
       <div class="step-number">4</div>
       <h2>Coloca inteligência artificial</h2>
-      <p>Essa é a parte que faz sua plataforma ficar inteligente de verdade. Você vai conectar uma IA que consegue responder perguntas, analisar dados, dar sugestões. É essa parte que faz o "uau". Eu uso o Claude, da Anthropic.</p>
+      <p>Essa é a parte que faz sua plataforma ficar inteligente de verdade. Você vai conectar uma IA que responde perguntas, analisa dados, dá sugestões. É essa parte que faz o diferencial. Eu uso o Claude, da Anthropic.</p>
 
-      <div class="substep"><strong>4.1</strong> Abre o site <strong>console.anthropic.com</strong> no navegador</div>
-      <div class="substep"><strong>4.2</strong> Cria uma conta (pode usar o Google também)</div>
-      <div class="substep"><strong>4.3</strong> Depois de entrar, procura a parte de "Chaves" (ou "API Keys"). Clica pra criar uma chave nova. Vai aparecer um código grande, tipo uma senha. Copia esse código e guarda.</div>
-      <div class="substep"><strong>4.4</strong> Volta no Lovable e pede pra ele:<br><br><em>"Adiciona um chat com inteligência artificial usando o Claude da Anthropic. Quando eu perguntar algo, a IA responde usando os dados da plataforma. Aqui tá minha chave: [cola a chave aqui]."</em></div>
-      <div class="substep"><strong>4.5</strong> O Lovable vai criar um chat onde você digita uma pergunta e a IA responde. Tipo: "qual meu produto mais vendido?" e ela te fala.</div>
+      <div class="substep"><strong>4.1</strong> Abre o site <strong>console.anthropic.com</strong> no navegador e cria uma conta (pode usar Google)</div>
+      <div class="substep"><strong>4.2</strong> Depois de entrar, procura a parte de "Chaves" (em inglês aparece como "API Keys"). Clica pra criar uma chave nova.</div>
+      <div class="substep"><strong>4.3</strong> Vai aparecer um código grande, tipo uma senha longa. Copia esse código e guarda num lugar seguro. Você vai precisar dele no próximo passo.</div>
+      <div class="substep"><strong>4.4</strong> Volta no Lovable e escreve:<br><br><em>"Adiciona um chat com inteligência artificial usando o Claude da Anthropic. Quando eu perguntar algo, a IA responde usando os dados da plataforma. Minha chave é: [cola aqui aquele código que você copiou]."</em></div>
+      <div class="substep"><strong>4.5</strong> Pronto. Agora sua plataforma tem um chat inteligente. Você digita uma pergunta tipo "qual meu produto mais vendido?" e a IA responde.</div>
+
+      <div class="mockup">
+        <div class="mockup-browser">
+          <div class="mockup-browser-bar">
+            <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <div class="mockup-url">Seu painel > Chat com IA</div>
+          </div>
+          <div class="mockup-content">
+            <div class="mockup-chat">
+              <div class="mockup-msg user">Qual meu produto mais vendido essa semana?</div>
+              <div class="mockup-msg ai">O produto mais vendido foi o Arroz Tipo 1 5kg, com 234 unidades vendidas. Ele representa 8% do faturamento da semana.</div>
+              <div class="mockup-msg user">E o estoque dele, tá ok?</div>
+              <div class="mockup-msg ai">Tem 45 unidades em estoque. No ritmo atual de vendas, dura mais 1 dia e meio. Recomendo fazer pedido pro fornecedor.</div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <a class="btn" href="https://console.anthropic.com" target="_blank">Criar conta na Anthropic →</a>
 
-      <div class="warn"><strong>Sobre custos:</strong> A Anthropic cobra por uso. Cada pergunta que você faz pra IA custa centavos (tipo R$0,05 a R$0,30 por pergunta, depende do tamanho). Você coloca um crédito lá (mínimo $5, uns R$25) e vai usando. Dura bastante. Se usar umas 50 perguntas por dia, gasta menos de R$100 por mês.</div>
+      <div class="warn"><strong>Sobre custos:</strong> A Anthropic cobra por uso. Cada pergunta custa centavos (entre R$0,05 e R$0,30, depende do tamanho da resposta). Você coloca um crédito lá (mínimo uns R$25) e vai usando. Se fizer umas 30-50 perguntas por dia, gasta menos de R$100 por mês. Conforme vai usando, você controla quanto quer gastar.</div>
     </div>
 
     <!-- Step 5 -->
     <div class="step">
       <div class="step-number">5</div>
       <h2>Conecta com os dados do seu negócio</h2>
-      <p>Agora sua plataforma precisa de dados reais. Se você já usa algum programa pra controlar seu negócio (sistema de caixa, de estoque, etc), dá pra conectar. Se não usa nada, sem problema, dá pra começar com planilha do Excel.</p>
+      <p>Agora sua plataforma precisa dos dados reais do seu negócio. Tem duas formas de fazer isso, depende da sua situação:</p>
 
-      <div class="substep"><strong>Se você já usa algum sistema (tipo Bling, Tiny, Omie, etc):</strong><br><br>Pede pro Lovable: <em>"Conecta no meu sistema de gestão [fala o nome] pra puxar dados de vendas, estoque e produtos."</em><br><br>A maioria dos sistemas de gestão permite essa conexão. Se não sabe se o seu permite, manda uma mensagem pro suporte do seu sistema e pergunta: "vocês têm alguma forma de conectar com outros sistemas?" Se sim, dá pra fazer.</div>
+      <div class="substep"><strong>Se você já usa algum sistema de gestão (tipo Bling, Tiny, Omie, ou qualquer outro):</strong><br><br>Pede pro Lovable: <em>"Conecta no meu sistema de gestão [fala o nome do sistema que você usa] pra puxar dados de vendas, estoque e produtos."</em><br><br>A maioria dos sistemas de gestão permite essa conexão. Não sabe se o seu permite? Manda uma mensagem pro suporte do seu sistema e pergunta: <em>"vocês têm alguma forma de conectar com outros sistemas?"</em> Se sim, dá pra fazer.</div>
 
-      <div class="substep"><strong>Se você não usa nenhum sistema:</strong><br><br>Pede pro Lovable: <em>"Quero poder subir uma planilha do Excel com meus dados. Quando eu subir, a IA analisa tudo e me mostra um resumo com gráficos."</em><br><br>Aí você monta uma planilha simples com seus produtos, preços, vendas, e sobe na plataforma. Já funciona.</div>
+      <div class="substep"><strong>Se você não usa nenhum sistema (controla na mão ou no caderno):</strong><br><br>Pede pro Lovable: <em>"Quero poder subir uma planilha do Excel com meus dados. Quando eu subir, a IA analisa tudo e me mostra um resumo com gráficos."</em><br><br>Aí você monta uma planilha simples com seus produtos, preços e vendas, e sobe na plataforma. Já funciona.</div>
 
-      <div class="tip"><strong>Dica:</strong> Se o seu sistema for o Bling ou Tiny, fala o nome pro Lovable que ele provavelmente já sabe como conectar. São bem conhecidos.</div>
+      <div class="tip"><strong>Dica:</strong> Se o seu sistema for Bling ou Tiny, fala o nome pro Lovable. Ele provavelmente já sabe como conectar porque são bem conhecidos.</div>
     </div>
 
     <!-- Step 6 -->
     <div class="step">
       <div class="step-number">6</div>
       <h2>Publica e usa no celular</h2>
-      <p>Com tudo pronto, é hora de publicar. O Lovable gera um link que funciona em qualquer celular, tablet ou computador. Você abre e já usa, sem precisar baixar nada na loja de aplicativos.</p>
+      <p>Tudo pronto? Agora é publicar. O Lovable gera um link que funciona em qualquer celular, tablet ou computador. Você abre e já usa, sem precisar baixar nada na loja de aplicativos.</p>
 
-      <div class="substep"><strong>6.1</strong> Lá no canto de cima da tela do Lovable, clica em "Publicar" (ou "Publish")</div>
+      <div class="substep"><strong>6.1</strong> Lá em cima na tela do Lovable, clica em "Publicar"</div>
       <div class="substep"><strong>6.2</strong> Ele gera um link tipo: <strong>seunegocio.lovable.app</strong></div>
       <div class="substep"><strong>6.3</strong> Abre esse link no celular</div>
-      <div class="substep"><strong>6.4</strong> No celular, clica nos 3 pontinhos do navegador e em "Adicionar à tela inicial". Pronto, vira tipo um aplicativo no seu celular. Abre com um clique, igual qualquer app.</div>
+      <div class="substep"><strong>6.4</strong> No celular, clica nos 3 pontinhos do navegador (aquele menu lá em cima) e depois em "Adicionar à tela inicial"</div>
+      <div class="substep"><strong>6.5</strong> Pronto. Agora aparece um ícone na sua tela, igual qualquer aplicativo. Abre com um toque.</div>
 
-      <div class="tip"><strong>Dica:</strong> Se quiser, dá pra colocar um endereço personalizado (tipo "gestao.suaempresa.com"). O Lovable permite isso nas configurações do projeto.</div>
+      <div class="tip"><strong>Dica:</strong> Se quiser um endereço mais profissional (tipo gestao.suaempresa.com em vez de lovable.app), o Lovable permite trocar nas configurações do projeto.</div>
     </div>
 
     <div class="divider"></div>
@@ -305,17 +518,17 @@
     <!-- Result -->
     <div class="step" style="border-color: #e8590c30;">
       <h2>O resultado</h2>
-      <p>Com esses 6 passos, você tem uma plataforma de gestão com inteligência artificial, funcionando no celular, sem ter escrito uma linha de código e sem ter pago R$50 mil pra uma empresa de software.</p>
+      <p>Com esses 6 passos, você tem uma plataforma de gestão com inteligência artificial, funcionando no celular, sem ter escrito uma linha de código e sem ter pago R$50 mil pra uma empresa de software fazer.</p>
       <p>Eu fiz a VIGOH assim. Ela me mostra estoque crítico, calcula preço de venda, analisa minhas vendas, e eu converso com ela por voz. Tudo que eu mostro nos vídeos foi construído dessa forma.</p>
-      <p style="margin-top: 16px; color: #aaa;"><strong style="color: #e8590c;">Custo total pra começar:</strong> R$0. Depois, conforme você for usando mais, fica em torno de R$100 a R$150 por mês (plano do Lovable + créditos da IA). Muito menos do que qualquer programador cobraria.</p>
+      <p style="margin-top: 16px; color: #aaa;"><strong style="color: #e8590c;">Custo total pra começar:</strong> R$0. Depois, conforme for usando, fica em torno de R$100 a R$200 por mês (plano do Lovable + créditos da IA). Isso é menos do que um almoço de negócios por semana, e muito menos do que qualquer programador cobraria.</p>
     </div>
 
     <!-- CTA -->
     <div class="cta">
-      <h2>Quer ver isso funcionando ao vivo?</h2>
-      <p>Me segue no Instagram que eu mostro a VIGOH em ação todo dia.</p>
+      <h2>Ficou com dúvida?</h2>
+      <p>Me segue no Instagram e me manda uma DM. Eu mostro a VIGOH funcionando ao vivo todo dia.</p>
       <a href="https://instagram.com/vitorprudel" target="_blank">
-        Seguir @vitorprudel
+        Me segue no @vitorprudel
       </a>
     </div>
 
